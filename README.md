@@ -6,7 +6,7 @@
 
 #### **Live API URL**: [https://sharebite-server.vercel.app](https://sharebite-server.vercel.app)
 
-#### **Live Frontend URL**: [https://share-bite.web.app](https://share-bite.web.app)
+#### **Live Frontend URL**: [https://flow-better.web.app/](https://flow-better.web.app/)
 
 ---
 
