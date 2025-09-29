@@ -111,7 +111,7 @@ app.put('/users/:email', async (req, res) => {
 
 
 // 2. Get single food details by ID
-app.get('/foods/:id', verifyFirebaseToken, async (req, res) => {
+app.get('/foods/:id', async (req, res) => {
   try {
     const food = await foodsCollection.findOne({ _id: new ObjectId(req.params.id) });
     res.json(food);
@@ -168,7 +168,7 @@ app.get('/my/foods', verifyFirebaseToken, async (req, res) => {
     // console.log("STEP 5: User requesting their foods:", userEmail);
 
   try {
-    const foods = await foodsCollection.find({ 'donor.email': userEmail }).toArray();
+    const foods = await foodsCollection.find({ 'donor.email': userEmail }).sort({_id: -1}).toArray();
     res.json(foods);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -209,3 +209,5 @@ app.get('/my/requests', verifyFirebaseToken, async (req, res) => {
 app.get('/', (req, res) => {
   res.send('ShareBite API Server!');
 });
+
+console.log("😀ShareBite API Server is running...", port);
